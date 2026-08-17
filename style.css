@@ -521,17 +521,21 @@ ul, ol {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+  max-width: 580px;
+  margin-inline: auto;
 }
 
 @media (min-width: 640px) {
-  .news-grid {
+  .news-grid:has(.news-card:nth-child(2)) {
+    max-width: 100%;
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .news-grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  .news-grid:has(.news-card:nth-child(3)) {
+    max-width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 }
 
